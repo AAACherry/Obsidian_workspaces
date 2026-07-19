@@ -1,20 +1,20 @@
 
 #### 一、基础知识
-![[../annex/C复习_image_1.png]]
+![[../../annex/C复习_image_1.png]]
 32 位系统中指针占 4 个字节
 
-![[../annex/C复习_image_2.png]]
+![[../../annex/C复习_image_2.png]]
 
 
-![[../annex/C复习_image_3.png]]
+![[../../annex/C复习_image_3.png]]
 
-![[../annex/C复习_image_4.png]]
+![[../../annex/C复习_image_4.png]]
 
-![[../annex/C复习_image_5.png]]
+![[../../annex/C复习_image_5.png]]
 
-![[../annex/C复习_image_6.png]]
+![[../../annex/C复习_image_6.png]]
 
-![[../annex/C复习_image_7.png]]
+![[../../annex/C复习_image_7.png]]
 
 #### 二、关键字认识
 关键字决定了变量的**生命周期（存在时间）** 和**作用域（可见范围）**，对 RAM/ROM 占用至关重要。
@@ -22,7 +22,7 @@
 ##### 1.static 关键字
 static 决定生命周期。static 变量的生命周期是【整个程序运行期】。
 函数内的 `static` 变量【<font color="#ff0000">只会初始化一次</font>】，再次进入函数时，它保留的是【<font color="#ff0000">保留上次退出时的值</font>】，<font color="#ff0000">绝不会被清零</font>。
-![[../annex/C复习_image_8.png]]
+![[../../annex/C复习_image_8.png]]
 
 -   **概念**：修改局部变量的存储区域为静态存储区，或<font color="#ff0000">限制全局变量/函数</font>的可见性为本文件。
 -   **作用**：
@@ -97,7 +97,7 @@ void func(void) {
 
 这里 `table`被放在 Flash（只读）中，它的<font color="#ff0000">生命周期是整个程序运行期</font>，但由于加了 `static`，它的<font color="#ff0000">作用域仅限于 `func`函数内部</font>。这在需要大数组查表且不想占用RAM时非常有用。
 
-![[../annex/C复习_image_9.png]]
+![[../../annex/C复习_image_9.png]]
 
 
 
@@ -108,7 +108,7 @@ void func(void) {
 
 
 ##### 2.extern 关键字
-![[../annex/C复习_image_10.png]]
+![[../../annex/C复习_image_10.png]]
 
 -   **概念**：声明一个变量或函数是在其他文件中定义的。
 -   **作用**：用于<font color="#ff0000">跨文件的变量访问</font>，告诉编译器“这个符号在别处有定义，链接时再找”。
@@ -119,7 +119,7 @@ void func(void) {
 
 ##### 3. Const 关键字
 const 不决定生命周期，它只决定“只读”权限。
-![[../annex/C复习_image_11.png]]
+![[../../annex/C复习_image_11.png]]
 
 -   **概念**：定义<font color="#ff0000">只读变量</font>。
 -   **作用**
@@ -133,7 +133,7 @@ const 不决定生命周期，它只决定“只读”权限。
     -   试图修改`const`变量是未定义行为。
 
 ##### 4. Volatile 关键字
-![[../annex/C复习_image_12.png]]
+![[../../annex/C复习_image_12.png]]
 
 -   **概念**：防止编译器进行“<font color="#ff0000">过度优化</font>”，确保每次都从内存（而非寄存器缓存）读取变量值。
 -   **作用**：用于可能被**异步修改**的变量。三大场景：
@@ -155,37 +155,37 @@ const 不决定生命周期，它只决定“只读”权限。
     -   可用数量极少，建议由编译器决定。
 
 ##### 5. 数组和指针
-![[../annex/C复习_image_13.png]]
+![[../../annex/C复习_image_13.png]]
 
-![[../annex/C复习_image_14.png]]
+![[../../annex/C复习_image_14.png]]
 
 ##### 6 .函数
 ###### 函数三要素
-![[../annex/C复习_image_15.png]]
+![[../../annex/C复习_image_15.png]]
 
 ###### 函数指针
-![[../annex/C复习_image_16.png]]
+![[../../annex/C复习_image_16.png]]
 
 ###### 回调函数
-![[../annex/C复习_image_17.png]]
+![[../../annex/C复习_image_17.png]]
 
 ###### 递归函数
-![[../annex/C复习_image_18.png]]
+![[../../annex/C复习_image_18.png]]
 
 ##### 7 .结构体-联合体
 
-![[../annex/C复习_image_19.png]]
+![[../../annex/C复习_image_19.png]]
 
-![[../annex/C复习_image_20.png]]
+![[../../annex/C复习_image_20.png]]
 
-![[../annex/C复习_image_21.png]]
+![[../../annex/C复习_image_21.png]]
 
-![[../annex/C复习_image_22.png]]
+![[../../annex/C复习_image_22.png]]
 
 ##### 8 .宏定义-typeof-枚举
-![[../annex/C复习_image_23.png]]
+![[../../annex/C复习_image_23.png]]
 
-![[../annex/C复习_image_24.png]]
+![[../../annex/C复习_image_24.png]]
 
 ### 三、 结构体、联合体与位操作
 用于高效管理硬件寄存器和处理紧凑数据。
@@ -447,7 +447,7 @@ void adc_config(void) {
 -   **优点**：代码简洁、可移植、易维护。
 -   **缺点**：滥用可能导致类型系统混乱，增加阅读难度。
 
-![[../annex/C复习_image_25.png]]
+![[../../annex/C复习_image_25.png]]
 
 #### 内存对齐陷阱问题
 
@@ -490,7 +490,7 @@ struct BadStruct {
 地址  9: [Padding] (3字节，为了让整个结构体长度是4的倍数，方便数组排列)
 ```
 
-![[../annex/C复习_image_26.png]]
+![[../../annex/C复习_image_26.png]]
 
 **后果**：
 -   **RAM 浪费**：明明只需要6字节，却用了12字节。在 RAM 只有几 KB 的8位 MCU（如51、AVR）的单片机上这种浪费是灾难。
@@ -714,6 +714,8 @@ conv.u32 = 0x12345678;
 // 现在 conv.bytes[0] ~ [3] 分别对应各个字节
 ```
 
+![[../../annex/C复习_image_27.png]]
+
 -   **看见结构体，先想大小**：不要相信直觉，用 `sizeof` 验证。
 -   **跨设备传输，必用 Pack**：通信协议必须用 `packed`消除歧义。
 -   **字节流转数值，拒绝强转**：用 `memcpy`或移位操作，保命。
@@ -722,10 +724,10 @@ conv.u32 = 0x12345678;
 ### 9 .内存管理
 ##### 9 .内存管理
 ###### 五大存储区（栈、堆、全局/静态存储区、常量区、程序代码区）
-![[../annex/C复习_image_27.png]]
+![[../../annex/C复习_image_28.png]]
 
 ###### 野指针
-![[../annex/C复习_image_28.png]]
+![[../../annex/C复习_image_29.png]]
 
 ### 嵌入式特有/编译器扩展关键字
 这些不是标准C，但对单片机开发必不可少。
@@ -753,7 +755,7 @@ conv.u32 = 0x12345678;
 -   **优点**：提供对代码和数据布局的精细控制。
 -   **缺点**：严重依赖编译器，可移植性差。
 
-![[../annex/C复习_image_29.png]]
+![[../../annex/C复习_image_30.png]]
 
 1. Volatile 和 const 是嵌入式开发的基石，前者关乎正确，后者关乎效率。
 2. Static 是模块化编程的利器，能有效减少全局变量的副作用。
