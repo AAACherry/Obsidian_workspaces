@@ -3,6 +3,11 @@ ARM Compiler 6  Clang
 ARM Compiler 5  GCC
 编译器扩展属性
 
+①gcc-arm-none-eabi：基于 GNU 编译器集合（GCC）的交叉编译器，专门用于编译 ARM 架构的嵌入式系统。Arm 表示目标架构是 ARM；none 表示没有指定供应商或操作系统；eabi 表示嵌入式应用程序二进制接口（Embedded Application Binary Interface），是一种用于嵌入式系统的标准接口；gcc 表示 GNU 编译器集合（GNU Compiler Collection）。
+②cmake-3.31.0-rc 1：跨平台构建系统生成器
+③cygwin： Windows 系统上运行的类 Unix 模拟环境
+④openOCD：开源的片上调试工具
+
 ## 算术转换-类型转换
 
 (unsigned char)c >> 4是先转型为 unsigned char，后位操作
@@ -12,7 +17,7 @@ ARM Compiler 5  GCC
 强转为(uint8_t)或赋值给(uint8_t)时才会回绕
 
 ### 1、类型转换优先级
-C 语言定义明确的类型转换层次，当需要算术转换时，排名较低的类型会转换为排名较高的类型：
+当不同类型的数据参与运算时，C 语言遵循“寻常算术转换”(Usual Arithmetic Conversions)规则，将低等级类型向高等级类型进行转换。C 语言定义明确的类型转换层次，当需要算术转换时，排名较低的类型会转换为排名较高的类型：
 ```
 long double > double > float > unsigned long long > 
 long long > unsigned long > long > unsigned int > int
@@ -20,16 +25,20 @@ long long > unsigned long > long > unsigned int > int
 注：在进行上述比较前，所有比 int 小的整型（如 char、short）会经历“整型提升”，自动转换为 int 或 unsigned int
 
 ### 2 、各数据类型遇到不同数据类型时的转换规则
-1、浮点型混合运算：只要表达式中存在浮点数，就会优先向浮点型转换。即使仅包含 float，也会先统一转换为 double 再进行运算，以保证精度。
+- 浮点型混合运算: 只要表达式中存在浮点数，就会优先向浮点型转换。即使仅包含 float，也会先统一转换为 double 再进行运算以保证精度。
+- 整型与浮点型混合: 整型数据会被自动转换为对应的浮点型。
+	- 例如 int 遇到 double, int 会转换为 double 。
+- 不同长度的整型混合: 向数据长度更长、范围更大的类型转换。
+	- 例如 int 遇到 long, int 会转换为 long 。
+- 同长度有符号与无符号整型混合: 当两种类型的字节数 (位宽)相同，且一个是无符号类型，另一个是有符号类型时，有符号类型会被转换为无符号类型。
 
-2、整型与浮点型混合：整型数据会被自动转换为对应的浮点型。例如 int 遇到 double ，int 会转换为 double。
+3、int 遇到 unsigned int 的转换结果
+Int 会转化为 unsigned int, 而不是 unsigned int 转化为 int。
 
-3、不同长度的整型混合：向数据长度更长、范围更大的类型转换。例如 int 遇到 long，int 会转换为 long。
+在 32 位或 64 位主流系统中，int 与 unsigned int 的位宽相同。根据上述“同长度有符号与无符号整型混合"的规则，unsigned int 的转换等级高于 int。因此，在运算或比较时，int 会被隐式转换为 unsigned int，且最终运算结果的类型也是 unsigned int。
 
-4、同长度有符号与无符号整型混合：当两种类型的字节数(位宽)相同，且一个是无符号类型，另一个是有符号类型时，有符号类型会被转换为无符号类型。
-
-5、当负数(如-1)被转换为 unsigned int 时，计算机会直接将其在内存中的补码形式解释为无符号数。
-例如在32位系统下，-1的补码会被解释为4294967295(即极大的正数)5。这常常导致在比较大小(如-1<1U)或混合加减法时，得出完全违背数学直觉的结果，是 C 语言编程中极易引发 Bug 的隐患。
+⚠️核心注意与潜在风险：
+当负数 (如-1)被转换为 unsigned int 时，计算机会直接将其在内存中的补码形式解释为无符号数。例如在 32 位系统下，-1 的补码会被解释为 4294967295 (即极大的正数)。这常常导致在比较大小 (如-1<1 U)或混合加减法时，得出完全违背数学直觉的结果，是 C 语言编程中极易引发 Bug 的隐患。
 
 
 
@@ -102,6 +111,58 @@ Const优先左结合而后右结合
 右定向：当const位于*右边时，表示指针本身是常量，指针的地址不可变。
 )
 ```
+
+```
+RCC_APB 2 ENR |= (1 u << 2);     /* ★ 1 u：无符号后缀，避免 1<<31 类 UB */
+ RCC_APB 2 ENR |= (1 u << 31); 和 RCC_APB 2 ENR |= (1 << 31);
+```
+
+
+## C语言基础：结构体从入门到精通：定义/嵌套/内存对齐/柔性数组，附避坑指南
+https://mp.weixin.qq.com/s/zCGl1Q7GrA3j7gKTbWkHtQ
+
+
+## Git
+![[../../annex/C语言查漏补缺_image_1.jpg]]
+
+## 串口 IAP
+https://mp.weixin.qq.com/s/iIcUNZFyAqFCULxWNg-wTw
+串口 IAP 拆成 5 步讲透：  
+① 分区怎么划，bootloader 和 APP 各占多少  
+② 协议帧怎么定，帧头、长度、CRC 少一个都会翻车  
+③ 状态机怎么走，从收指令到收完固件全程可控  
+④ 跳转设三道闸，SCB->VTOR 一行定生死  
+⑤ 双 APP 备份，升级失败自动回退旧固件
+
+
+## 8 大网络协议速查
+https://mp.weixin.qq.com/s/jf-Jn4QdEhE_YOgBVUQJ_A
+
+![[../../annex/C语言查漏补缺_image_2.jpg]]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
